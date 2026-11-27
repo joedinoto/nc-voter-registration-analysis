@@ -1,110 +1,89 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-Created on Fri Nov 27 12:10:43 2026
-
-@author: linuxlaptop
-"""
-
 # North Carolina Voter Registration Analysis (8M+ Row Statewide Dataset)
 
-Exploratory data analysis, spatial mapping, and demographic visualization pipeline for North Carolina's statewide voter registration file (`ncvoter_Statewide.txt`, 8M+ rows, ~60 columns), built for **Linux Mint / Spyder** using **Polars**, **GeoPandas**, **Pandas**, and **Matplotlib**.
+Spatial mapping, multi-dimensional demographic cross-analysis, and visualization pipeline for North Carolina's statewide voter registration file (`ncvoter_Statewide.txt`, 8M+ rows), built on **Linux Mint** using **Polars**, **GeoPandas**, **Pandas**, and **Matplotlib**.
 
 ---
 
-## Hardware & Performance Architecture
+## Repository Structure
 
-* **Environment:** Linux Mint 21.3 x86_64 | Intel i7-7820HQ (8 threads) | 16 GB RAM
-* **Out-of-Core Processing:** Raw tab-delimited ingestion uses `polars.scan_csv(..., engine="streaming")` with `Categorical` schema overrides and early column/status filtering (`status_cd` in `["A", "I"]`), keeping peak RAM usage minimal.
-* **Cache-Once Strategy:** All downstream maps and charts read from pre-aggregated `.csv` and `.parquet` files inside `output/` so new plots render in under 2 seconds without rescanning the 8M-row source file.
+```text
+NC Election Data/
+├── README.md                  # Project documentation & visual index
+├── python_scripts/            # Data ingestion, spatial mapping, and chart scripts
+├── output_images/             # Rendered 300-DPI PNG maps, charts, and tables
+├── csv files/                 # Pre-aggregated county & demographic summary CSVs
+├── output/                    # Cached GeoParquet & Parquet cubes for fast querying
+└── data/                      # Local raw dataset directory (excluded via .gitignore)
+```
 
 ---
 
-## Directory Structure & Cached Datasets
+## Data Sources & Performance Architecture
 
-Base project path: `/home/linuxlaptop/Documents/Python Experiments/NC Election Data/`
+* **Raw Dataset (`data/ncvoter_Statewide.txt`):** Public statewide voter registration file from the [North Carolina State Board of Elections (NCSBE)](https://ncsbe.gov "NCSBE Voter Registration Data"). Filtered to Active (`A`) and Inactive (`I`) voters aged `18+` (reference year `2026`).
+* **County Boundaries:** US Census Bureau 1:500k county cartographic boundary shapefile (`cb_2025_us_all_500k.zip`), filtered to North Carolina (`STATEFP == "37"`) and projected to **NC State Plane (`EPSG:2264`)**.
+* **Out-of-Core Streaming:** Raw ingestion uses `polars.scan_csv(..., engine="streaming")` with `Categorical` schema overrides so 8M+ rows process cleanly within 16 GB RAM, caching lightweight `.parquet` and `.csv` summaries for sub-second plotting.
 
-### Input Data
-* `data/ncvoter_Statewide.txt` — Raw NC State Board of Elections statewide voter registration file (tab-delimited).
-* `../Python ExperimentsShapefile/cb_2025_us_all_500k.zip` — US Census county boundary shapefile archive.
+---
 
-### Cached Intermediate Files (`output/`)
+## Cached Datasets (`output/` & `csv files/`)
 
-| File Name | Format | Contents & Purpose |
+| File Path | Format | Description |
 | :--- | :--- | :--- |
-| `nc_counties_2264.parquet` | GeoParquet | Filtered NC county polygons (`STATEFP == "37"`) pre-projected to **NC State Plane (`EPSG:2264`)** for instant map loading. |
-| `nc_party_registration_by_county.csv` | CSV | 100-row county summary containing `DEM`, `REP`, `UNA`, `OTHER`, `total_voters`, and percentage shares (`pct_*`). |
-| `nc_demographic_cube.parquet` | Parquet | Compact ~20k-row weighted cube grouped by `(birth_year, age, gender_code, race_code, party_group)` with `voter_count` (ages 18+, `status_cd` in `A`/`I`, reference year `2026`). |
-| `nc_plurality_majority_summary_2x3.csv` | CSV | Topline 2×3 voter sums for leading-party voters in Majority (`≥50%`) vs. Plurality (`<50%`) counties. |
-| `nc_race_sex_party_crosstab.csv` | CSV | Full statewide cross-tabulation of voter counts and shares across every `Race × Sex × Party` combination. |
+| `output/nc_counties_2264.parquet` | GeoParquet | NC's 100 county polygons pre-projected to `EPSG:2264`. |
+| `output/nc_demographic_cube.parquet` | Parquet | Compact ~20k-row weighted cube grouped by `(birth_year, age, gender_code, race_code, party_group)` with `voter_count`. |
+| `csv files/nc_party_registration_by_county.csv` | CSV | County-level totals and percentage shares (`DEM`, `REP`, `UNA`, `OTHER`) across all 100 counties. |
+| `csv files/nc_plurality_majority_summary_2x3.csv` | CSV | 2×3 summary of leading-party voter totals in Majority (`≥50%`) vs. Plurality (`<50%`) counties. |
+| `csv files/nc_race_sex_party_crosstab.csv` | CSV | Full statewide voter count and share cross-tabulation across every `Race × Sex × Party` combination. |
 
 ---
 
-## Scripts & Generated Visualizations
+## Scripts & Visual Outputs
 
-### 1. Core Data Ingestion & County Maps
-1. **County Party Share 2×2 Grid**
-   * **Output:** `output/nc_party_choropleth_grid.png`
-   * **Description:** Single-pass Polars streaming aggregation + 2×2 panel choropleth map showing `pct_DEM`, `pct_REP`, `pct_UNA`, and `pct_OTHER` across all 100 counties with automatic dark/light label contrast.
-2. **Plurality vs. Majority County Map (`plot_nc_plurality_majority_map.py`)**
-   * **Output:** `output/nc_plurality_majority_map.png`
-   * **Description:** Single map classifying every county into 6 categories (`DEM`, `REP`, or `UNA` leading; dark shade for `≥50%` Majority, light shade for `<50%` Plurality) with winning percentages inside each county.
-3. **Partisan Margin Map (`plot_nc_margin_map.py`)**
-   * **Output:** `output/nc_partisan_margin_map.png`
-   * **Description:** Zero-centered diverging (`RdBu` with `TwoSlopeNorm`) choropleth showing `pct_DEM − pct_REP` spreads (`D+` / `R+`).
-4. **Top-Two Group Margin Map (`plot_nc_top2_margin_map.py`)**
-   * **Output:** `output/nc_top2_margin_map.png`
-   * **Description:** Three-way margin map (`1st largest − 2nd largest` among `DEM`, `REP`, and `UNA`), colored by 1st-place hue (Blue, Red, Gray) and shaded by point lead using truncated colormaps (`0.22`–`0.92`) with three stacked colorbars.
+### 1. Spatial Maps & County Classification (`python_scripts/`)
 
-### 2. Three-Way Balance, Summary Tables & Categorical Charts
-5. **Three-Way Ternary Plot (`plot_nc_ternary.py`)**
-   * **Output:** `output/nc_party_ternary_plot.png`
-   * **Description:** Pure Matplotlib/NumPy barycentric triangle plotting `(DEM, REP, UNA)` proportions simultaneously for all 100 counties, sized by total voters and divided by dashed tie boundaries meeting at `(33.3%, 33.3%, 33.3%)`.
-6. **Plurality vs. Majority Map + Appended 2×3 Tables (`plot_nc_plurality_majority_with_tables.py`)**
-   * **Output:** `output/nc_plurality_majority_map_with_tables.png`
-   * **Description:** Combines the 6-category NC map on top with two color-matched 2×3 summary tables below (Leading-Group Voter Sums and County Counts).
-7. **Grouped Vertical Bar Chart by County Tier (`plot_nc_category_party_bars.py`)**
-   * **Output:** `output/nc_category_party_grouped_bars.png`
-   * **Description:** Unstacked side-by-side bars comparing all four party groups (`DEM`, `REP`, `UNA`, `OTHER`) inside each of the 6 county Plurality/Majority categories.
-8. **Horizontal Stacked Bars by County Tier (`plot_nc_category_party_stacked_hbar.py`)**
-   * **Output:** `output/nc_category_party_stacked_hbar.png`
-   * **Description:** Horizontal stacked composition of all four parties across the 6 county classifications with segment counts and right-end bar totals.
-9. **Party Bars Stacked by County Tier (`plot_nc_party_bars_stacked_by_county_type.py`)**
-   * **Output:** `output/nc_party_bars_stacked_by_county_tier.png`
-   * **Description:** 4 horizontal bars (`DEM`, `REP`, `UNA`, `OTHER`) stacked and shaded by which of the 6 Majority/Plurality county types those voters reside in.
-10. **County Tier Voter Share Pie Chart (`plot_nc_county_tier_pie.py`)**
-    * **Output:** `output/nc_county_tier_pie_chart.png`
-    * **Description:** 6-slice pie chart using the exact map hex palette with a 2-column legend positioned cleanly below the chart showing voter totals, percentages, and county counts.
+| Script | Output Image | Summary |
+| :--- | :--- | :--- |
+| `plot_nc_plurality_majority_map.py` | `output_images/nc_plurality_majority_map.png` | Classifies all 100 counties into 6 categories (`DEM`, `REP`, or `UNA` leading; dark shade = `≥50%` Majority, light shade = `<50%` Plurality). |
+| `plot_nc_margin_map.py` | `output_images/nc_partisan_margin_map.png` | Zero-centered diverging (`RdBu`) choropleth of `pct_DEM − pct_REP` spreads (`D+` / `R+`). |
+| `plot_nc_top2_margin_map.py` | `output_images/nc_top2_margin_map.png` | Three-way margin map (`1st − 2nd` among `DEM`, `REP`, `UNA`) shaded by point lead. |
+| `plot_nc_plurality_majority_with_tables.py` | `output_images/nc_plurality_majority_map_with_tables.png` | Combines the 6-category NC map with color-matched 2×3 voter-sum and county-count tables below. |
+| `plot_nc_ternary.py` | `output_images/nc_party_ternary_plot.png` | Barycentric ternary plot of `(DEM, REP, UNA)` proportions across all 100 counties, sized by voter count. |
 
-### 3. Demographic Cross-Analysis (`nc_demographic_cube.parquet`)
-11. **Demographic Cube Builder (`build_nc_demographic_cube.py`)**
-    * **Output:** `output/nc_demographic_cube.parquet`
-    * **Description:** Streams the 8M-row raw file once to extract and aggregate `status_cd`, `race_code`, `party_cd`, `gender_code`, and `birth_year`.
-12. **Party Affiliation by Single Year of Age (`plot_nc_party_by_age.py`)**
-    * **Output:** `output/nc_party_by_single_age_18_95plus.png`
-    * **Description:** Multi-line chart (`18` to `95+`) tracking `DEM %`, `REP %`, `UNA %`, and `OTHER %` with exact linearly interpolated (`np.flatnonzero`) curve intersection markers.
-13. **Gender × Age × Party with Crossover Tables (`plot_nc_gender_age_party_with_tables.py`)**
-    * **Output:** `output/nc_gender_age_party_with_tables.png`
-    * **Description:** Side-by-side 1×2 line panels (`Female` vs. `Male`, ages `18` to `95+`) with compact numbered intersection markers (`#1`, `#2`, ...) on the curves and matching intersection lookup tables directly underneath each chart.
-14. **Race × Sex × Party 100% Stacked Cross-Tab (`plot_nc_race_sex_party_crosstab.py`)**
-    * **Output:** `output/nc_race_sex_party_crosstab.png` & `output/nc_race_sex_party_crosstab.csv`
-    * **Description:** 100% horizontal stacked bar chart paired with an exact formatted voter-count cross-tabulation table underneath.
-15. **Race × Sex × Party Grouped Horizontal Bars (`plot_nc_race_sex_party_grouped_hbar.py`)**
-    * **Output:** `output/nc_race_sex_party_grouped_hbar.png`
-    * **Description:** Dedicated full-canvas side-by-side horizontal bar chart comparing `DEM %`, `REP %`, `UNA %`, and `OTHER %` across all major `Race × Sex` subgroups with alternating row bands and direct tip labels.
+![NC Plurality vs Majority Map with Tables](output_images/nc_plurality_majority_map_with_tables.png)
 
 ---
 
-## Standard Color Palette & Matplotlib Layout Rules
+### 2. County Tier & Party Composition Charts (`python_scripts/`)
 
-### Consistent Party & Tier Hex Colors
-* **DEM Majority (`≥50%`):** `#08519c` (white text) | **DEM Plurality / Line:** `#9ecae1` / `#1f78b4`
-* **REP Majority (`≥50%`):** `#a50f15` (white text) | **REP Plurality / Line:** `#fc9272` / `#e31a1c`
-* **UNA Majority (`≥50%`):** `#525252` (white text) | **UNA Plurality / Line:** `#cccccc` / `#636363`
+| Script | Output Image | Summary |
+| :--- | :--- | :--- |
+| `plot_nc_category_party_bars.py` | `output_images/nc_category_party_grouped_bars.png` | Unstacked side-by-side bars comparing `DEM`, `REP`, `UNA`, and `OTHER` voters inside each of the 6 county categories. |
+| `plot_nc_category_party_stacked_hbar.py` | `output_images/nc_category_party_stacked_hbar.png` | Horizontal stacked party composition across the 6 county categories with total callouts. |
+| `plot_nc_party_bars_stacked_by_county_type.py` | `output_images/nc_party_bars_stacked_by_county_tier.png` | Horizontal party bars (`DEM`, `REP`, `UNA`, `OTHER`) stacked and shaded by the Majority/Plurality county tier where voters live. |
+| `plot_nc_county_tier_pie.py` | `output_images/nc_county_tier_pie_chart.png` | 6-slice voter share pie chart matching the map palette with a bottom 2-column legend. |
+
+---
+
+### 3. Demographic Cross-Analysis: Age, Sex & Race (`python_scripts/`)
+
+| Script | Output Image | Summary |
+| :--- | :--- | :--- |
+| `build_nc_demographic_cube.py` | *(builds `nc_demographic_cube.parquet`)* | Streams the raw 8M-row file once to extract and aggregate `status_cd`, `race_code`, `party_cd`, `gender_code`, and `birth_year`. |
+| `plot_nc_party_by_age.py` | `output_images/nc_party_by_single_age_18_95plus.png` | Multi-line chart (`18` to `95+`) showing `DEM %`, `REP %`, `UNA %`, and `OTHER %` with linearly interpolated curve intersections. |
+| `plot_nc_gender_age_party_with_tables.py` | `output_images/nc_gender_age_party_with_tables.png` | Side-by-side `Female` vs. `Male` age curves (`18` to `95+`) with numbered crossover markers and lookup tables underneath. |
+| `plot_nc_race_sex_party_crosstab.py` | `output_images/nc_race_sex_party_crosstab.png` | 100% horizontal stacked bar chart paired with an exact voter-count cross-tabulation table underneath. |
+| `plot_nc_race_sex_party_grouped_hbar.py` | `output_images/nc_race_sex_party_grouped_hbar.png` | Side-by-side horizontal bar chart comparing `DEM %`, `REP %`, `UNA %`, and `OTHER %` across major `Race × Sex` subgroups. |
+
+![NC Gender x Age x Party Curves](output_images/nc_gender_age_party_with_tables.png)
+
+![NC Race x Sex x Party Grouped Bars](output_images/nc_race_sex_party_grouped_hbar.png)
+
+---
+
+## Color Palette Reference
+
+* **DEM Majority (`≥50%`):** `#08519c` | **DEM Plurality / Line:** `#9ecae1` / `#1f78b4`
+* **REP Majority (`≥50%`):** `#a50f15` | **REP Plurality / Line:** `#fc9272` / `#e31a1c`
+* **UNA Majority (`≥50%`):** `#525252` | **UNA Plurality / Line:** `#cccccc` / `#636363`
 * **Minor / Other Parties (`OTHER`):** `#33a02c`
-
-### Verified Matplotlib Multi-Panel Layout Pattern
-When combining a main figure title, a horizontal multi-column legend, charts, and bottom tables without overlap:
-* Reserve explicit figure margins via `fig.add_gridspec(..., top=0.83, bottom=0.06, hspace=0.28)` instead of `layout="constrained"` when using `fig.legend`.
-* Place `fig.suptitle(..., y=0.97)` at the top of the reserved band and `fig.legend(..., loc="upper center", bbox_to_anchor=(0.515, 0.935))` directly beneath it.
-* Always call `plt.savefig(..., dpi=300, bbox_inches="tight")` **before** `plt.show()`.
