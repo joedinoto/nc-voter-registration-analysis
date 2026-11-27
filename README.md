@@ -56,9 +56,15 @@ NC Election Data/
 
 ![NC Median age of registered voter by county](output_images/nc_median_age_choropleth.png)
 
+![NC Boxplot by median age](output_images/boxplot_by_median_age.png)
+
 ![NC plurality pie chart](output_images/nc_county_tier_pie_chart.png)
 
 ![NC Plurality vs Majority Map with Tables](output_images/nc_plurality_majority_map_with_tables_v2.png)
+
+![NC Top 2 margin map](output_images/nc_top2_margin_map.png)
+
+![NC Ternary plot](output_images/nc_party_ternary_plot.png)
 
 ---
 
