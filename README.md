@@ -51,7 +51,12 @@ NC Election Data/
 | `plot_nc_ternary.py` | `output_images/nc_party_ternary_plot.png` | Barycentric ternary plot of `(DEM, REP, UNA)` proportions across all 100 counties, sized by voter count. |
 
 
+
+![NC Libertarian and Green Parties map](output_images/nc_minor_parties_LIB_GRE_1x2.png)
+
 ![NC Median age of registered voter by county](output_images/nc_median_age_choropleth.png)
+
+![NC plurality pie chart](output_images/nc_county_tier_pie_chart.png)
 
 ![NC Plurality vs Majority Map with Tables](output_images/nc_plurality_majority_map_with_tables_v2.png)
 
