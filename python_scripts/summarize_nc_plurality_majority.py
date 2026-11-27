@@ -12,8 +12,10 @@ import pandas as pd
 output_dir = Path(
     "/home/linuxlaptop/Documents/Python Experiments/NC Election Data/output"
 )
-party_csv_path = output_dir / "nc_party_registration_by_county.csv"
-summary_csv_path = output_dir / "nc_plurality_majority_summary_2x3.csv"
+csv_dir = Path("/home/linuxlaptop/Documents/Python Experiments/NC Election Data/csv files")
+img_dir = Path("/home/linuxlaptop/Documents/Python Experiments/NC Election Data/output_images")
+party_csv_path = csv_dir / "nc_party_registration_by_county.csv"
+summary_csv_path = csv_dir / "nc_plurality_majority_summary_2x3.csv"
 
 # 2. Load county-level registration data
 df = pd.read_csv(party_csv_path)

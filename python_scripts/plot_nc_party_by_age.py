@@ -23,8 +23,10 @@ import polars as pl
 output_dir = Path(
     "/home/linuxlaptop/Documents/Python Experiments/NC Election Data/output"
 )
+csv_dir = Path("/home/linuxlaptop/Documents/Python Experiments/NC Election Data/csv files")
+img_dir = Path("/home/linuxlaptop/Documents/Python Experiments/NC Election Data/output_images")
 demo_cube_path = output_dir / "nc_demographic_cube.parquet"
-output_img_path = output_dir / "nc_party_by_single_age_18_95plus.png"
+output_img_path = img_dir / "nc_party_by_single_age_18_95plus.png"
 
 # 2. Aggregate single-year age counts (top-coding 95+ and keeping ages >= 18)
 age_summary = (

@@ -24,8 +24,10 @@ import pandas as pd
 output_dir = Path(
     "/home/linuxlaptop/Documents/Python Experiments/NC Election Data/output"
 )
-party_csv_path = output_dir / "nc_party_registration_by_county.csv"
-output_img_path = output_dir / "nc_party_bars_stacked_by_county_tier.png"
+csv_dir = Path("/home/linuxlaptop/Documents/Python Experiments/NC Election Data/csv files")
+img_dir = Path("/home/linuxlaptop/Documents/Python Experiments/NC Election Data/output_images")
+party_csv_path = csv_dir / "nc_party_registration_by_county.csv"
+output_img_path = img_dir / "nc_party_bars_stacked_by_county_tier.png"
 
 # 2. Load county-level counts
 df = pd.read_csv(party_csv_path)

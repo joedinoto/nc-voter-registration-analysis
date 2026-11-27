@@ -25,12 +25,14 @@ shapefile_zip_path = Path(
 output_dir = Path(
     "/home/linuxlaptop/Documents/Python Experiments/NC Election Data/output"
 )
+csv_dir = Path("/home/linuxlaptop/Documents/Python Experiments/NC Election Data/csv files")
+img_dir = Path("/home/linuxlaptop/Documents/Python Experiments/NC Election Data/output_images")
 output_dir.mkdir(parents=True, exist_ok=True)
 
 extracted_dir = output_dir / "nc_shapefile_extracted"
-output_csv_path = output_dir / "nc_minor_parties_by_county.csv"
-output_img_1x2 = output_dir / "nc_minor_parties_LIB_GRE_1x2.png"
-output_img_2x2 = output_dir / "nc_minor_parties_NLB_CST_WTP_2x2.png"
+output_csv_path = csv_dir / "nc_minor_parties_by_county.csv"
+output_img_1x2 = img_dir / "nc_minor_parties_LIB_GRE_1x2.png"
+output_img_2x2 = img_dir / "nc_minor_parties_NLB_CST_WTP_2x2.png"
 
 # 2. NC County ID (1-100) to County Name and 5-digit FIPS code
 NC_COUNTIES = [
@@ -263,7 +265,7 @@ def plot_party_panel(ax, col_name, title, cmap_name):
 
 
 # 6. Figure 1: 2x1 Vertical Map for LIB and GRE (GRN)
-output_img_2x1 = output_dir / "nc_minor_parties_LIB_GRE_2x1.png"
+output_img_2x1 = img_dir / "nc_minor_parties_LIB_GRE_2x1.png"
 fig1, axes1 = plt.subplots(2, 1, figsize=(15, 13))
 
 panels_2x1 = [

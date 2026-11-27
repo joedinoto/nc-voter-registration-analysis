@@ -19,9 +19,11 @@ import pandas as pd
 output_dir = Path(
     "/home/linuxlaptop/Documents/Python Experiments/NC Election Data/output"
 )
+csv_dir = Path("/home/linuxlaptop/Documents/Python Experiments/NC Election Data/csv files")
+img_dir = Path("/home/linuxlaptop/Documents/Python Experiments/NC Election Data/output_images")
 nc_geo_cache = output_dir / "nc_counties_2264.parquet"
-party_csv_path = output_dir / "nc_party_registration_by_county.csv"
-output_img_path = output_dir / "nc_plurality_majority_map.png"
+party_csv_path = csv_dir / "nc_party_registration_by_county.csv"
+output_img_path = img_dir / "nc_plurality_majority_map.png"
 
 # 2. Load cached geometry and party percentages
 gdf_nc = gpd.read_parquet(nc_geo_cache)

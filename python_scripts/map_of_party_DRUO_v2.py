@@ -21,11 +21,13 @@ source_path = Path(
 output_dir = Path(
     "/home/linuxlaptop/Documents/Python Experiments/NC Election Data/output"
 )
+csv_dir = Path("/home/linuxlaptop/Documents/Python Experiments/NC Election Data/csv files")
+img_dir = Path("/home/linuxlaptop/Documents/Python Experiments/NC Election Data/output_images")
 output_dir.mkdir(parents=True, exist_ok=True)
 
 nc_geo_cache = output_dir / "nc_counties_2264.parquet"
-output_csv_path = output_dir / "nc_party_registration_by_county.csv"
-output_img_path = output_dir / "nc_party_choropleth_grid.png"
+output_csv_path = csv_dir / "nc_party_registration_by_county.csv"
+output_img_path = img_dir / "nc_party_choropleth_grid.png"
 
 shapefile_zip_path = Path(
     "/home/linuxlaptop/Documents/Python"

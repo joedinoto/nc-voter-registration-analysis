@@ -29,4 +29,4 @@ df = pl.read_csv(
     #n_rows=100000
     ).sample(n=10000,seed=42)
 
-df.write_csv("/home/linuxlaptop/Documents/Python Experiments/NC Election Data/output/10k_random_rows.csv")
+df.write_csv("/home/linuxlaptop/Documents/Python Experiments/NC Election Data/csv files/10k_random_rows.csv")

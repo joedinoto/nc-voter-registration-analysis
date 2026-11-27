@@ -19,11 +19,13 @@ source_path = Path(
 output_dir = Path(
     "/home/linuxlaptop/Documents/Python Experiments/NC Election Data/output"
 )
+csv_dir = Path("/home/linuxlaptop/Documents/Python Experiments/NC Election Data/csv files")
+img_dir = Path("/home/linuxlaptop/Documents/Python Experiments/NC Election Data/output_images")
 output_dir.mkdir(parents=True, exist_ok=True)
 
 nc_geojson_cache = output_dir / "nc_counties.geojson"
-output_csv_path = output_dir / "nc_party_registration_by_county.csv"
-output_img_path = output_dir / "nc_party_choropleth_grid.png"
+output_csv_path = csv_dir / "nc_party_registration_by_county.csv"
+output_img_path = img_dir / "nc_party_choropleth_grid.png"
 
 # 2. NC County ID (1-100) to County Name and 5-digit FIPS code
 NC_COUNTIES = [

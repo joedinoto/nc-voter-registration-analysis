@@ -9,8 +9,8 @@ Created on Thu Nov 26 10:14:06 2026
 import polars as pl
 
 source = "/home/linuxlaptop/Documents/Python Experiments/NC Election Data/data/ncvoter_Statewide.txt"
-repeated = "/home/linuxlaptop/Documents/Python Experiments/NC Election Data/output/repeated_voters.csv"
-output = "/home/linuxlaptop/Documents/Python Experiments/NC Election Data/output/repeated_all_fields.csv"
+repeated = "/home/linuxlaptop/Documents/Python Experiments/NC Election Data/csv files/repeated_voters.csv"
+output = "/home/linuxlaptop/Documents/Python Experiments/NC Election Data/csv files/repeated_all_fields.csv"
 
 # 1. Scan the repeated voter IDs lazily
 repeated_lazy = pl.scan_csv(

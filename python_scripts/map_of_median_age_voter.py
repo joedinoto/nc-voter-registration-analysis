@@ -23,8 +23,10 @@ shapefile_zip_path = Path(
 output_dir = Path(
     "/home/linuxlaptop/Documents/Python Experiments/NC Election Data/output"
 )
+csv_dir = Path("/home/linuxlaptop/Documents/Python Experiments/NC Election Data/csv files")
+img_dir = Path("/home/linuxlaptop/Documents/Python Experiments/NC Election Data/output_images")
 output_dir.mkdir(parents=True, exist_ok=True)
-output_img_path = output_dir / "nc_median_age_choropleth.png"
+output_img_path = img_dir / "nc_median_age_choropleth.png"
 
 CURRENT_YEAR = 2026
 
