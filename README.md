@@ -50,7 +50,7 @@ NC Election Data/
 | `plot_nc_plurality_majority_with_tables.py` | `output_images/nc_plurality_majority_map_with_tables.png` | Combines the 6-category NC map with color-matched 2×3 voter-sum and county-count tables below. |
 | `plot_nc_ternary.py` | `output_images/nc_party_ternary_plot.png` | Barycentric ternary plot of `(DEM, REP, UNA)` proportions across all 100 counties, sized by voter count. |
 
-
+![NC 2x2 party percentage grid](output_images/nc_party_choropleth_grid.png)
 
 ![NC Libertarian and Green Parties map](output_images/nc_minor_parties_LIB_GRE_2x1.png)
 
