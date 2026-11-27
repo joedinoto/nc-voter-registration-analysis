@@ -52,7 +52,7 @@ NC Election Data/
 
 
 
-![NC Libertarian and Green Parties map](output_images/nc_minor_parties_LIB_GRE_1x2.png)
+![NC Libertarian and Green Parties map](output_images/nc_minor_parties_LIB_GRE_2x1.png)
 
 ![NC Median age of registered voter by county](output_images/nc_median_age_choropleth.png)
 
