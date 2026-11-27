@@ -9,13 +9,16 @@ data/
 *.cpg
 output/nc_shapefile_extracted/
 
+# Exclude large intermediate CSVs (both old and newly organized locations)
+filtered_results.csv
+repeated_all_fields.csv
+output/repeated_all_fields.csv
+csv files/filtered_results.csv
+csv files/repeated_all_fields.csv
+
 # Exclude Python and Spyder cache/temp files
 __pycache__/
 *.py[cod]
 .spyderproject/
 .spyproject/
 .ipynb_checkpoints/
-
-# Large intermediate CSV exports
-filtered_results.csv
-output/repeated_all_fields.csv
