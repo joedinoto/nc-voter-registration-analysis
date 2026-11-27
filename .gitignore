@@ -1,0 +1,21 @@
+# Exclude raw 4GB voter file and extracted shapefiles
+data/
+*.txt
+*.zip
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+output/nc_shapefile_extracted/
+
+# Exclude Python and Spyder cache/temp files
+__pycache__/
+*.py[cod]
+.spyderproject/
+.spyproject/
+.ipynb_checkpoints/
+
+# Large intermediate CSV exports
+filtered_results.csv
+output/repeated_all_fields.csv
