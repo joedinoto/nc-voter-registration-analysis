@@ -22,3 +22,13 @@ __pycache__/
 .spyderproject/
 .spyproject/
 .ipynb_checkpoints/
+cache_html_voter_reg/
+python_scripts/_backup_paths/
+shapefiles/nc_shapefile_extracted/cb_2025_us_county_500k.shp
+data/ncvoter_Statewide.txt
+data/ncvoter_Statewide.zip
+data/history_stats_20261103.txt
+output_csv/repeated_voters.csv
+output_csv/filtered_results.csv
+output_csv/repeated_all_fields.csv
+output_csv/nc_county_race_percentages.csv
